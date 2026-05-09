@@ -1,0 +1,88 @@
+# docker-compose.yml
+#
+# Phase 1: portfolio (nginx static site) + ngrok (public tunnel)
+#
+# To run:
+#   1. Copy .env.example to .env and add your NGROK_AUTHTOKEN
+#   2. docker compose up --build
+#   3. Open http://localhost:8080 to view locally
+#   4. Open http://localhost:4040 to get the public ngrok URL
+
+version: "3.9"
+
+services:
+
+  # ── PORTFOLIO (nginx static site) ──────────────────────────────────────────
+  portfolio:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        GITHUB_USER: "debabrata-oss"
+        # Uncomment to pass a token and raise API rate limit at build time:
+        # GITHUB_TOKEN: ${GITHUB_TOKEN:-}
+    image: portfolio:latest
+    container_name: portfolio
+    ports:
+      - "8080:80"
+    restart: unless-stopped
+    networks:
+      - portfolio-net
+
+  # ── NGROK (public HTTPS tunnel) ─────────────────────────────────────────────
+  ngrok:
+    image: ngrok/ngrok:latest
+    container_name: portfolio-ngrok
+    environment:
+      NGROK_AUTHTOKEN: ${NGROK_AUTHTOKEN}
+    command: http portfolio:80 --log=stdout
+    ports:
+      - "4040:4040"
+    depends_on:
+      - portfolio
+    restart: unless-stopped
+    networks:
+      - portfolio-net
+
+networks:
+  portfolio-net:
+    driver: bridge
+
+# ── PHASE 2: ADD BACKEND API ───────────────────────────────────────────────────
+# 1. Uncomment the 'api' service below
+# 2. Uncomment the /api/ proxy block in nginx.conf
+# 3. Change DATA_URL in src/js/main.js from '/data/projects.json' to '/api/projects'
+#
+# api:
+#   build:
+#     context: ./api
+#     dockerfile: Dockerfile
+#   container_name: portfolio-api
+#   environment:
+#     GITHUB_USER: "debabrata-oss"
+#     GITHUB_TOKEN: ${GITHUB_TOKEN:-}
+#   ports:
+#     - "3000:3000"
+#   restart: unless-stopped
+#   networks:
+#     - portfolio-net
+
+# ── PHASE 3: ADD POSTGRESQL ────────────────────────────────────────────────────
+# 1. Uncomment the 'db' service and 'volumes' block below
+# 2. Add DATABASE_URL to the 'api' service environment
+#
+# db:
+#   image: postgres:16-alpine
+#   container_name: portfolio-db
+#   environment:
+#     POSTGRES_USER:     portfolio
+#     POSTGRES_PASSWORD: ${DB_PASSWORD}
+#     POSTGRES_DB:       portfolio
+#   volumes:
+#     - pg_data:/var/lib/postgresql/data
+#   restart: unless-stopped
+#   networks:
+#     - portfolio-net
+#
+# volumes:
+#   pg_data:

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>debabrata-oss — Developer Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <span class="prompt">~/debabrata-oss</span>
+    <nav class="nav-links" aria-label="Site navigation">
+      <a href="#projects">projects</a>
+      <a href="#skills">skills</a>
+      <a href="#contact">contact</a>
+    </nav>
+  </header>
+
+  <main>
+
+    <section id="projects" class="section">
+      <h2 class="section-title"><span class="accent">#</span> projects</h2>
+      <div id="projects-grid" class="projects-grid">
+        <p class="loading-text">fetching repos...</p>
+      </div>
+    </section>
+
+    <section id="skills" class="section">
+      <h2 class="section-title"><span class="accent">#</span> skills</h2>
+      <ul class="skills-list" id="skills-list" aria-label="Technical skills"></ul>
+    </section>
+
+    <section id="contact" class="section">
+      <h2 class="section-title"><span class="accent">#</span> contact</h2>
+      <div class="contact-links">
+        <a href="https://github.com/debabrata-oss"
+           class="contact-link"
+           target="_blank"
+           rel="noopener noreferrer"
+           aria-label="GitHub profile">
+          <span class="contact-icon" aria-hidden="true">&#9632;</span>
+          github.com/debabrata-oss
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <span class="prompt-dim">// served by nginx &middot; docker &middot; ngrok</span>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
